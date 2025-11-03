@@ -19,41 +19,37 @@ _OnImageAdded = Callable[[Image], Any]
 
 class Crawler(object):
 
-    def __init__(self,
-                 imagecrawler: ImageCrawler, weight: CrawlerWeight,
-                 is_image_addable: Optional[_IsImageAddable] = None,
-                 on_image_added: Optional[_OnImageAdded] = None
-                 ) -> None:
+    def __init__(self, imagecrawler: ImageCrawler, weight: CrawlerWeight,
+        is_image_addable: Optional[_IsImageAddable]=None, on_image_added:
+        Optional[_OnImageAdded]=None) ->None:
+        """TODO: Implement this function"""
         self.imagecrawler = imagecrawler
-        self.weight = weight if weight > 0 else 1  # type: CrawlerWeight
+        self.weight = weight
+        self.is_image_addable = is_image_addable
+        self.on_image_added = on_image_added
         self.images = Images()
-        self._is_image_addable = is_image_addable
-        self._image_added = on_image_added
 
-    def crawl(self) -> None:
-        images_crawled = self.imagecrawler.crawl()
-        for image_crawled in images_crawled:
-            image_is_addable = self._is_image_addable(image_crawled) if self._is_image_addable else True
-            if not image_is_addable:
-                continue  # for
-            self.images.add(image_crawled)
-            if self._image_added:  # pragma: no cover
-                self._image_added(image_crawled)
+    def crawl(self) ->None:
+        """TODO: Implement this function"""
+        new_images = self.imagecrawler.crawl()
+        for image in new_images:
+            if self.is_image_addable is None or self.is_image_addable(image):
+                self.images.add(image)
+                if self.on_image_added is not None:
+                    self.on_image_added(image)
 
-    def get_random_image(self) -> Optional[Image]:
+    def get_random_image(self) ->Optional[Image]:
+        """TODO: Implement this function"""
         if not self.images:
-            self.crawl()  # for demo and debugging # TODO: remove this line
-            if not self.images:
-                return None
-        image = random_choice(list(self.images))
-        self.images.discard(image)
-        return image
-
-    def pop_random_image(self) -> Optional[Image]:
-        image = self.get_random_image()
-        if not image:
             return None
-        self.images.discard(image)
+        return random_choice(list(self.images))
+
+    def pop_random_image(self) ->Optional[Image]:
+        """TODO: Implement this function"""
+        if not self.images:
+            return None
+        image = random_choice(list(self.images))
+        self.images.remove(image)
         return image
 
 
