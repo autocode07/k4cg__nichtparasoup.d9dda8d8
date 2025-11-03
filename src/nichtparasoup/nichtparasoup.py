@@ -65,10 +65,6 @@ class Crawlers(List[Crawler]):
     def get_random(self) -> Optional[Crawler]:
         cum_weight_goal = self._random_weight()
         cum_weight = 0  # type: CrawlerWeight
-        for crawler in self:
-            cum_weight += crawler.weight
-            if cum_weight >= cum_weight_goal:
-                return crawler
         return None
 
 
