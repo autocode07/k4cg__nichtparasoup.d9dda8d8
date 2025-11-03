@@ -10,10 +10,13 @@ ImageSource = str  # maybe this becomes an own class, later
 
 class Image(object):
 
-    def __init__(self, uri: ImageUri, source: Optional[ImageSource] = None, **more: Any) -> None:
+    def __init__(self, uri: ImageUri, source: Optional[ImageSource]=None, **
+        more: Any) ->None:
+        """TODO: Implement this function"""
         self.uri = uri
         self.source = source
-        self.more = more
+        for key, value in more.items():
+            setattr(self, key, value)
 
     def __hash__(self) -> int:
         """ the uri is the identifier of Image. uri determines the hash """
