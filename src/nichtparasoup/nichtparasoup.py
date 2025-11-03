@@ -31,7 +31,6 @@ class Crawler(object):
         self._image_added = on_image_added
 
     def crawl(self) -> None:
-        images_crawled = self.imagecrawler.crawl()
         for image_crawled in images_crawled:
             image_is_addable = self._is_image_addable(image_crawled) if self._is_image_addable else True
             if not image_is_addable:
@@ -39,6 +38,7 @@ class Crawler(object):
             self.images.add(image_crawled)
             if self._image_added:  # pragma: no cover
                 self._image_added(image_crawled)
+        images_crawled = self.imagecrawler.crawl()
 
     def get_random_image(self) -> Optional[Image]:
         if not self.images:
