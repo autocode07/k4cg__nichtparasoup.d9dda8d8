@@ -15,7 +15,7 @@ class Image(object):
         self.source = source
         self.more = more
 
-    def __hash__(self) -> int:
+    def __hash__(self) ->int:
         """ the uri is the identifier of Image. uri determines the hash """
         return hash(self.uri)
 
