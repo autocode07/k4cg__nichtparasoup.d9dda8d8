@@ -43,8 +43,6 @@ class Crawler(object):
     def get_random_image(self) -> Optional[Image]:
         if not self.images:
             self.crawl()  # for demo and debugging # TODO: remove this line
-            if not self.images:
-                return None
         image = random_choice(list(self.images))
         self.images.discard(image)
         return image
